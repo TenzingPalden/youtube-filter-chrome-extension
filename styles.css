@@ -1,0 +1,60 @@
+
+:root { --ytfp-bg: rgba(18,18,18,.98); --ytfp-border: rgba(255,255,255,.12); --ytfp-chip: rgba(255,255,255,.08); --ytfp-chip-h: rgba(255,255,255,.12); --ytfp-text: #f1f1f1; }
+#ytfp-accordion-mount { font-family: Roboto, Arial, sans-serif; }
+
+/* Chip styled similar to YT filter chips, per request: rounded rect 8px, font 1.4rem */
+.ytfp-chip-btn{
+  display:inline-flex; align-items:center; gap:8px;
+  font: 500 1.4rem/1.2 Roboto, Arial, sans-serif;
+  color: var(--ytfp-text);
+  background: var(--ytfp-chip);
+  border: 1px solid rgba(255,255,255,0.16);
+  border-radius: 8px;
+  padding: 10px 14px;
+  cursor:pointer; user-select:none;
+  transition: background .2s, border-color .2s;
+  margin-left: 8px; /* spacing from Oldest */
+}
+.ytfp-chip-btn:hover{ background: var(--ytfp-chip-h); }
+.ytfp-chip-btn.active{ border-color:#3ea6ff; }
+.ytfp-chip-btn .dot{ width:6px; height:6px; border-radius:50%; background:#3ea6ff; display:none }
+.ytfp-chip-btn.has-active .dot{ display:inline-block }
+
+/* Accordion container inline (pushes content down) */
+#ytfp-accordion{
+  overflow: hidden;
+  max-height: 0;
+  transition: max-height .25s ease;
+  will-change: max-height;
+}
+#ytfp-accordion.open{ border:1px solid var(--ytfp-border); border-radius:12px; margin-top:8px; box-shadow:0 10px 24px rgba(0,0,0,.35); }
+#ytfp-accordion-inner{ padding: 10px 12px; background: var(--ytfp-bg); }
+
+/* Toolbar layout */
+#ytfp-toolbar{ display:flex; flex-wrap:wrap; gap:8px 10px; align-items:center; color:#e5e5e5; }
+.ytfp-field{ display:inline-flex; align-items:center; gap:6px; background:rgba(255,255,255,.04); padding:6px 8px; border-radius:8px; font-size:12px; }
+.ytfp-field input[type=text], .ytfp-field input[type=number], .ytfp-field input[type=date], .ytfp-field select{
+  background:#141414; border:1px solid rgba(255,255,255,.15);
+  color:#fff; outline:none; border-radius:8px; font-size:12px; padding:6px 8px;
+}
+.ytfp-field select, .ytfp-field select option{ background:#141414; color:#fff }
+
+/* Compact numbers */
+input.ytfp-compact{ width:72px }
+input.ytfp-compact-ss{ width:56px }
+
+/* Buttons */
+.ytfp-btn{
+  cursor:pointer; border:1px solid rgba(255,255,255,.2);
+  background: rgba(255,255,255,.06);
+  padding:6px 10px; border-radius:8px; font-size:12px; color:#fff;
+  transition: background .15s, border-color .15s, transform .05s;
+}
+.ytfp-btn:hover{ background: rgba(255,255,255,.10) }
+.ytfp-btn:active{ transform: translateY(1px) }
+.ytfp-btn.reset{ border-color:#3ea6ff }
+.ytfp-btn.reset.flash{ background: rgba(62,166,255,.25) }
+.ytfp-btn.close{ border-color:#933; background: rgba(255,64,64,.12) }
+
+/* Hidden marker for filtered-out cards */
+.ytfp-hidden{ display:none !important }

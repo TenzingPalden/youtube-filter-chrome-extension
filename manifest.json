@@ -1,0 +1,32 @@
+{
+  "manifest_version": 3,
+  "name": "YouTube Channel Filter+ (Accordion)",
+  "description": "Advanced filters revealed in an expandable toolbar (accordion). Auto-apply, mm:ss, works across Latest/Popular/Oldest.",
+  "version": "1.1.0",
+  "permissions": [
+    "storage"
+  ],
+  "host_permissions": [
+    "*://*.youtube.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "*://*.youtube.com/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "css": [
+        "styles.css"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "icons": {
+    "128": "icons/icon.png"
+  }
+}
